@@ -1,8 +1,9 @@
 
-import { useState ,useEffect } from "react";
+import { useState ,useEffect, useContext } from "react";
+import {StateContext} from "../Context/State";
 import heart from "../assets/images/heart.png";
-function Collection({ img, title, price, cart, setCart }) {
-
+function Collection({ img, title, price,}) {
+  const { cart,setCart} = useContext(StateContext)
   const [addedToCart, setAddedToCart] = useState(false)
   useEffect(()=>{
     const cartItems = JSON.parse(localStorage.getItem('cart'))

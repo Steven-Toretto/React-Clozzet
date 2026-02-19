@@ -1,9 +1,10 @@
 import Router from "./components/Router";
+import StateProvider from "./Context/State";
 function App(){
   return (
-    <div>
+    <StateProvider>
       <Router />
-    </div>
+    </StateProvider>
   );
 }
 

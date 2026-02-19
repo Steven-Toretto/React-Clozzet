@@ -1,11 +1,12 @@
 import Collection from "../components/Collection";
 import { Ban } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import CartProduct from "../components/CartProduct";
-
-function Cart({ cart, setCart }) {
+import {StateContext} from "../Context/State";
+function Cart() {
   const [cartCopy, setCartCopy] = useState([]);
-
+    const { cart,setCart} = useContext(StateContext)
+  
   useEffect(() => {
     setCartCopy([...cart]);
 
@@ -44,6 +45,20 @@ function Cart({ cart, setCart }) {
               <p className="text-right">Price</p>
             </div>
 
+            {cart.map((item)=>(
+              <CartProduct 
+              cart = {cart}
+              setCart={setCart}
+              item={item}
+              cartCopy={cartCopy}
+              key={item.title}
+              setCartCopy={setCartCopy}
+              />
+
+            )
+            
+            
+            )}
             
           </div>
 

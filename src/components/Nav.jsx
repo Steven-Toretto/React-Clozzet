@@ -1,9 +1,12 @@
+
 import logo from "../assets/images/logo.svg";
 import { ShoppingCart } from "lucide-react";
 import {Menu} from "lucide-react";
+import { useContext } from "react";
 import { Link } from "react-router-dom";
-function Nav({cart, setCart}) {
-  
+import { StateContext } from "../Context/State";
+function Nav() {
+  const { cart, setCart } = useContext(StateContext);
   return (
     <nav>
       <div className="container mx-auto">

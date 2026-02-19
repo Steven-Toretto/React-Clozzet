@@ -4,30 +4,24 @@ import NotFound from "./NotFound";
 import Layout from "../pages/Layout";
 import Cart from "../pages/Cart";
 import CartProduct from "./CartProduct";
-import { useEffect, useState } from "react";
-
-    
+import { useEffect, useContext } from "react";
+import { StateContext } from "../Context/State";
 
 function Router() {
-      const [cart, setCart] = useState([])
-    
-      
-      // console.log(cartData)
-useEffect(()=>{
-  if(cart.length !== 0)
-    localStorage.setItem("cart", JSON.stringify(cart))
-  
+  const { cart, setCart } = useContext(StateContext);
 
-  },[cart]);
+  // console.log(cartData)
+  useEffect(() => {
+    if (cart.length !== 0) localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
-  useEffect(()=>{
-    const cartData = JSON.parse(localStorage.getItem('cart'))
-    
-    if(cartData){
-      setCart(cartData)
+  useEffect(() => {
+    const cartData = JSON.parse(localStorage.getItem("cart"));
+
+    if (cartData) {
+      setCart(cartData);
     }
-  },[])
-
+  }, []);
 
   return (
     <BrowserRouter>
@@ -46,7 +40,7 @@ useEffect(()=>{
           element={
             <Layout cart={cart} setCart={setCart}>
               {" "}
-              <Cart cart={cart} setCart={setCart}/>
+              <Cart cart={cart} setCart={setCart} />
             </Layout>
           }
         />
@@ -55,7 +49,7 @@ useEffect(()=>{
           element={
             <Layout cart={cart} setCart={setCart}>
               {" "}
-              <CartProduct cart={cart} setCart={setCart}/>
+              <CartProduct cart={cart} setCart={setCart} />
             </Layout>
           }
         />
