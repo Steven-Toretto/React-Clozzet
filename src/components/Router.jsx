@@ -6,7 +6,9 @@ import Cart from "../pages/Cart";
 import CartProduct from "./CartProduct";
 import { useEffect, useContext } from "react";
 import { StateContext } from "../Context/State";
-import Login from "../pages/Login";
+import Login from "../pages/SignUp";
+import SignUp from "../pages/Login"
+import AddProduct from "../pages/AddProduct";
 
 function Router() {
   const { cart, setCart } = useContext(StateContext);
@@ -63,12 +65,28 @@ function Router() {
           }
         />
         <Route
-          path="/login"
+          path="/signup"
           element={
             <Layout>
               <Login />
             </Layout>
           }
+        />
+        <Route
+        path="/login"
+        element={
+          <Layout>
+            <SignUp />
+          </Layout>
+        }
+        />
+        <Route
+        path="/addproduct"
+        element={
+          <Layout>
+            <AddProduct />
+          </Layout>
+        }
         />
       </Routes>
     </BrowserRouter>
