@@ -1,8 +1,9 @@
 import React from "react";
 import google from "../assets/images/icons8-google-48.png";
 import login from "../assets/images/login.png";
+import { Link } from "react-router-dom";
 
-export default function SignUp() {
+export default function Login() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <div className="flex w-full max-w-4xl bg-white rounded-lg shadow-md overflow-hidden">
@@ -64,9 +65,8 @@ export default function SignUp() {
 
           <p className="text-center text-sm mt-6">
             Don’t Have An Account Yet?{" "}
-            <a href="/signup" className="text-green-600 font-medium hover:underline">
-              Sign Up Free
-            </a>
+            
+            <Link to="/signup" className="text-green-600 font-medium hover:underline">Sign Up Free</Link>
           </p>
         </div>
       </div>

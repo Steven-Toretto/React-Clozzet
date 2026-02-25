@@ -1,6 +1,7 @@
 import React from "react";
 import google from "../assets/images/icons8-google-48.png";
 import signup from "../assets/images/signup.png";
+import { Link } from "react-router-dom";
 
 export default function SignUp() {
   return (
@@ -78,9 +79,7 @@ export default function SignUp() {
 
           <p className="text-center text-sm mt-6">
             Already Have An Account?{" "}
-            <a href="/login" className="text-green-600 font-medium hover:underline">
-              Log In
-            </a>
+            <Link to="/login" className="text-green-600 font-medium hover:underline">Log In</Link>
           </p>
         </div>
       </div>
